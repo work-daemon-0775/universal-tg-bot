@@ -1,0 +1,225 @@
+start_node_id: welcome
+
+nodes:
+  welcome:
+    type: buttons
+    text: |
+      👋 Hello!
+      I'm here to help you learn about our services.
+      What would you like to know about?
+    buttons:
+      - text: 🏢 About our company
+        next_node_id: about_company
+      - text: 🛍️ Our products
+        next_node_id: products
+      - text: 📞 Contact us
+        next_node_id: contact
+
+  about_company:
+    type: buttons
+    text: |
+      Our company was founded in 2020.
+      We specialize in creating innovative solutions for businesses.
+      Would you like to know more or go back to the main menu?
+    buttons:
+      - text: 🔙 Back to main menu
+        next_node_id: welcome
+      - text: 📚 Our history
+        next_node_id: history
+
+  history:
+    type: buttons
+    text: |
+      Our company has a rich history of innovation:
+      
+      2020: Founded by a team of experts
+      2021: Launched our first product
+      2022: Expanded to international markets
+      2023: Received industry recognition award
+      
+      What would you like to do next?
+    buttons:
+      - text: 🔙 Back to about company
+        next_node_id: about_company
+      - text: 🏁 Finish conversation
+        next_node_id: end_conversation
+
+  products:
+    type: buttons
+    text: |
+      We offer a variety of products:
+      
+      1. Product A - Our flagship solution
+      2. Product B - For small businesses
+      3. Product C - Enterprise grade
+      
+      Would you like details about any specific product?
+    buttons:
+      - text: Product A details
+        next_node_id: product_a
+      - text: Product B details
+        next_node_id: product_b
+      - text: Product C details
+        next_node_id: product_c
+      - text: 🔙 Back to main menu
+        next_node_id: welcome
+
+  product_a:
+    type: buttons
+    text: |
+      Product A is our flagship solution.
+      
+      Features:
+      - Advanced analytics
+      - Cloud integration
+      - 24/7 support
+      
+      Price: $99/month
+    buttons:
+      - text: 🔙 Back to products
+        next_node_id: products
+      - text: ❓ Ask a question about Product A
+        next_node_id: product_a_question
+
+  product_a_question:
+    type: question
+    text: |
+      What specific question do you have about Product A?
+      Please type your question below and I'll do my best to answer it.
+    next_node_id: product_a_answer
+
+  product_a_answer:
+    type: buttons
+    text: |
+      Thank you for your question about Product A!
+      
+      Our team will review your question and get back to you soon.
+      
+      In the meantime, would you like to continue exploring our products?
+    buttons:
+      - text: 🔙 Back to products
+        next_node_id: products
+      - text: 🏁 Finish conversation
+        next_node_id: end_conversation
+    send_report: true
+
+  product_b:
+    type: buttons
+    text: |
+      Product B is perfect for small businesses.
+      
+      Features:
+      - Basic analytics
+      - Email support
+      - Easy setup
+      
+      Price: $49/month
+    buttons:
+      - text: 🔙 Back to products
+        next_node_id: products
+      - text: 📝 Leave feedback about Product B
+        next_node_id: product_b_feedback
+
+  product_b_feedback:
+    type: question
+    text: |
+      We value your opinion! Please share any feedback you have about Product B:
+    next_node_id: feedback_received
+
+  feedback_received:
+    type: buttons
+    text: |
+      Thank you for your valuable feedback!
+      
+      We'll use this to improve our products and services.
+      
+      Where would you like to go next?
+    buttons:
+      - text: 🔙 Back to products
+        next_node_id: products
+      - text: 🏁 Finish conversation
+        next_node_id: end_conversation
+    send_report: true
+
+  product_c:
+    type: buttons
+    text: |
+      Product C is our enterprise solution.
+      
+      Features:
+      - Custom analytics
+      - Dedicated support team
+      - Advanced security
+      
+      Price: Contact sales for pricing
+    buttons:
+      - text: 🔙 Back to products
+        next_node_id: products
+      - text: 📞 Request a callback
+        next_node_id: request_callback
+
+  request_callback:
+    type: question
+    text: |
+      Please provide your phone number and preferred time for a callback:
+    next_node_id: callback_confirmed
+
+  callback_confirmed:
+    type: buttons
+    text: |
+      Thank you! Our sales team will call you at the specified time.
+      
+      Is there anything else you'd like to know?
+    buttons:
+      - text: 🔙 Back to products
+        next_node_id: products
+      - text: 🏁 Finish conversation
+        next_node_id: end_conversation
+    send_report: true
+
+  contact:
+    type: buttons
+    text: |
+      You can reach us through:
+      
+      📧 Email: contact@example.com
+      📞 Phone: +1-234-567-8900
+      🌐 Website: www.example.com
+      
+      Our support team is available Monday-Friday, 9AM-5PM.
+    buttons:
+      - text: 🔙 Back to main menu
+        next_node_id: welcome
+      - text: 📝 Leave a message
+        next_node_id: leave_message
+
+  leave_message:
+    type: question
+    text: |
+      Please type your message below and we'll get back to you as soon as possible:
+    next_node_id: message_received
+
+  message_received:
+    type: buttons
+    text: |
+      Thank you for your message!
+      
+      We've received it and will respond shortly.
+      
+      Would you like to return to the main menu or end the conversation?
+    buttons:
+      - text: 🔙 Back to main menu
+        next_node_id: welcome
+      - text: 🏁 Finish conversation
+        next_node_id: end_conversation
+    send_report: true
+
+  end_conversation:
+    type: buttons
+    text: |
+      Thank you for chatting with us today!
+      
+      If you have any more questions, feel free to start a new conversation anytime.
+      
+      Have a great day! 👋
+    send_report: true

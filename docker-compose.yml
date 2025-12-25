@@ -1,0 +1,108 @@
+version: '3.8'
+
+services:
+  # PostgreSQL database 
+  postgres:
+    image: postgres:15
+    restart: always
+    environment:
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_DB=${DB_NAME}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # pgAdmin 
+  pgadmin:
+    scale: 0
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_EMAIL}
+      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PASSWORD}
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - public
+
+  # Telegram bot
+  bot:
+    build:
+      context: ./bot
+    restart: always
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - DB_HOST=postgres
+      - DB_PORT=${DB_PORT}
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DAILY_SCENARIO_LIMIT=${DAILY_SCENARIO_LIMIT}
+      - ADMIN_CHAT_IDS=${ADMIN_CHAT_IDS}
+      - LOG_LEVEL=${LOG_LEVEL}
+      - TZ=${TZ}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./graph.yaml:/app/graph.yaml
+    networks:
+      - internal
+    command: python -m app.main
+
+  # Admin backend
+  admin-back:
+    build:
+      context: ./admin-back
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=${ADMIN_SECRET_KEY}
+      - JWT_SECRET_KEY=${ADMIN_JWT_SECRET_KEY}
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@postgres:${DB_PORT}/${DB_NAME}
+      - ADMIN_CREATION_KEY=${ADMIN_CREATION_KEY}
+      - FLASK_APP=app.py
+      - FLASK_ENV=production
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - internal
+      - public
+
+  # Admin frontend
+  admin-front:
+    build:
+      context: ./admin-front
+      args:
+        - REACT_APP_API_URL=${ADMIN_API_URL}
+    restart: always
+    ports:
+      - "3000:8080"
+    depends_on:
+      - admin-back
+    networks:
+      - public
+      - internal
+
+networks:
+  internal:
+    driver: bridge
+
+  public:
+    driver: bridge
+
+volumes:
+  postgres_data:
